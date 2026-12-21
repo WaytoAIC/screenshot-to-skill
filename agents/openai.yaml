@@ -1,0 +1,4 @@
+interface:
+  display_name: "截图复刻 Skill 与工作台"
+  short_description: "从产品截图复刻 Skill 和工作台，逐项对照原图、讲解实现并提供试用入口"
+  default_prompt: "请用 $screenshot-to-skill 复刻这些截图里的工具，交付可换数据的 Skill、工作台和完整包，在离线 HTML 中逐项对照原图和复刻版，讲清每项怎么实现、如何试用、哪些仍待验证。"

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>为什么看截图就能复刻？｜一件库存的实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#172644;font:16px/1.78 system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(960px,calc(100% - 56px));margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:15px;color:#52617a;font-size:13px;padding:20px 0}
+header{border-bottom:1px solid #ced4df}header b,.blue{color:#264cca}p{margin:12px 0;color:#41526b}h1,h2,h3{letter-spacing:-.03em;line-height:1.32;text-wrap:balance;margin:0 0 15px}
+h1{font-size:clamp(30px,4.4vw,51px)}h2{font-size:clamp(23px,3.1vw,30px)}h3{font-size:18px}.hero{padding:45px 0 32px}.hero p{font-size:18px;max-width:820px}
+section{border-bottom:1px solid #ced4df;padding:38px 0}
+strong{color:#1f3d92}.lab{background:#16294c;color:white;border-radius:18px;padding:28px 32px 30px}.lab p{color:#d0dcf1}.lab h2{font-size:22px}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,input{font:inherit;cursor:pointer}button{padding:8px 14px;color:#254085;background:#f1f4fe;border:1px solid #d2dbfa;border-radius:8px;font-size:14px}button[aria-pressed=true]{background:#ffda75;color:#192745;font-weight:700;border-color:#ffda75}.lab button:not([aria-pressed=true]){background:transparent;color:#f5f7ff;border-color:#687c9f}button:hover{outline:2px solid #b2c1f2}
+label{cursor:pointer}input[type=checkbox]{width:17px;height:17px;vertical-align:-3px;margin:0 6px 0 0;accent-color:#f2c659}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0;border-block:1px solid #435477;padding:20px 0}
+.numbers>div+div{border-left:1px solid #435477;padding-left:26px}small,.small{font-size:13px;color:#67768b}.numbers small{display:block;color:#bac9e4}
+.numbers b{font-size:clamp(30px,5vw,50px);line-height:1.25;letter-spacing:-.04em}.gold{color:#ffda75}.lab p{font-size:14px;margin:15px 0 0}.lab .result{font-size:16px;color:#fff;margin-top:9px}.alone{font-size:14px;margin-left:auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}.row{display:flex;gap:12px;align-items:center}
+.eq{font:bold 18px/1.7 ui-monospace,Menlo,monospace;color:#193a8b;letter-spacing:-.04em}.calcs{display:grid;gap:14px;margin-top:22px}
+.calc{background:#fff;border:1px solid #dde1e8;border-radius:12px;padding:19px 22px}.calc p{font-size:14px;margin:5px 0}
+.tag{font-size:13px;font-weight:750;letter-spacing:.06em;color:#254cc7;display:block;margin-bottom:8px}
+.frame{background:#e9eefd;padding:22px;border-radius:14px;margin:22px 0}
+.frame label{font-weight:680}.frame input{width:100%;accent-color:#2d4cc7;margin:15px 0 22px}
+.frame .row{flex-wrap:wrap}.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:17px 0;border-block:1px solid #c7d2e8}.compare div+div{padding-left:22px;border-left:1px solid #c7d2e8}.compare b{font-size:26px;display:block;color:#203e9f}.frame p{margin:12px 0 0}
+details{background:#fff;padding:14px 19px;border-radius:10px;border:1px solid #dce1e8;margin:24px 0 0}summary{font-weight:650;color:#284dac;cursor:pointer}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;text-align:right;margin:16px 0}th,td{padding:8px 12px;border-bottom:1px solid #e4e7ee}th{font-weight:600;color:#536480}tr.hot{background:#eaf0ff}tr.skipped{background:#f5f5f2;color:#9097a4}
+footer{margin-bottom:20px}a{color:#254cc7}
+@media(max-width:720px){main{width:calc(100% - 34px)}.hero{padding:30px 0 20px}.hero p{font-size:16px}.lab{padding:20px 17px}.cols{grid-template-columns:1fr;gap:8px}.alone{width:100%;margin-top:8px}.numbers{gap:8px;padding:15px 0;margin:16px 0}.numbers>div+div{padding-left:10px}.numbers small{font-size:12px}.numbers b{font-size:26px}.numbers>div:first-child{min-width:90px}.actions button{padding:7px 9px;font-size:13px}.actions{gap:5px}.calc,.frame{padding:16px}.frame button{font-size:13px;padding:6px 10px}.compare b{font-size:23px}.compare{font-size:14px}.compare div+div{padding-left:14px}.eq{font-size:16px}section{padding:31px 0}.lab .result,.frame p{font-size:15px}header,footer{font-size:12px}.frame .row{gap:7px}h1{font-size:30px}details{padding:12px}.lab h2{font-size:19px}}
+</style></head>
+<body><main id="top">
+<header><b>截图复刻方法　/　原理实验</b><span>合成案例 · 采购建议</span></header>
+<div class="hero"><h1>为什么看截图就能复刻？</h1><p>一张业务表格里，可能藏着<strong>同一道题的十几组已知条件和答案</strong>。先根据业务含义提出猜想，再用计算机批量试算。真正有用的证据，是能让两个猜想算出不同答案的那一行。</p></div>
+<div class="lab"><h2>同一张表，换一组假设，结论会变吗？</h2>
+<div class="actions"><button data-mode="0">首次试算</button><button data-mode="1" aria-pressed="true">扩大搜索</button><button data-mode="2">加一个新假设</button><label class="alone"><input type="checkbox" id="omit">拿掉第 10 行</label></div>
+<div class="numbers" aria-live="polite"><div><small>候选组合</small><b id="num">18,000</b></div><div><small>可用行数</small><b id="rows">13</b></div><div><small>全部吻合</small><b class="gold" id="matches">1</b></div></div>
+<p id="domain"></p><p class="result" id="note"></p>
+</div>
+<p class="small">可以先勾选「拿掉第 10 行」，再取消勾选并点「加一个新假设」。这里的 13 行都是合成数据。选择任意一组假设，页面都会重新计算。</p>
+<section><div class="cols"><div><span class="tag">01　逆向推理</span><h2>先用业务常识缩小范围</h2>
+<p>示例给出了日均销量、含在途库存、本地库存和采购建议。日均是「件 / 天」，乘一个天数就是件数。先试一个合理解释，用目标需求减去已有库存，再按包装取整。</p>
+<p>13 行的采购建议全是整十数。所以首次试算先固定 10 件，再试 1 到 100 天、两种销量口径、扣或不扣本地库存。这一步有 400 组候选。</p></div>
+<div><span class="tag">02　批量验证</span><h2>把看起来合理的猜想放在一起比</h2>
+<p>第 10 行便签纸日均卖 7.4 件，乘以 7 得到 51.8。如果商品按整件出售，且日均是由整周销量算出的，一周实际应售出 52 件。</p>
+<p>后来把备货天数改为 1 到 90 天，再把取整步长放宽到 1 到 50 件。保留两种日均和两种本地库存处理方式，一共比较了 18,000 组。</p></div></div>
+<details><summary>每多读一行，还剩几种可能？</summary><p class="small">最后一列是按样本顺序逐行淘汰后的剩余数，随上方选项变化。中间数字取决于读图顺序。</p>
+<div class="scroll"><table><thead><tr><th>行号</th><th>显示日均</th><th>含在途库存</th><th>本地</th><th>建议采购</th><th>剩余候选</th></tr></thead><tbody id="trace"></tbody></table></div></details>
+</section>
+<section><span class="tag">03　区分两种解释</span><h2>为什么第 10 行比另外 12 行更有用？</h2>
+<p>在 18,000 组的范围内，其他 12 行都分不清本地库存扣不扣。便签纸这 1 件库存刚好跨过了取整边界。相同的 45 天、相同的 74 件含在途库存，只差一步。</p>
+<div class="cols calcs"><div class="calc"><h3>不扣本地库存</h3><p>52 ÷ 7 × 45 − 74</p><div class="eq">260.29 → 270 件</div><p>与样本不符。</p></div><div class="calc"><h3>扣掉本地 1 件</h3><p>52 ÷ 7 × 45 − 74 − 1</p><div class="eq">259.29 → 260 件</div><p>与样本吻合。</p></div></div>
+</section>
+<section><span class="tag">04　主动找反例</span><h2>13 行全对，为什么还不能确定原公式？</h2>
+<p>这些行的本地库存都只有 0 或 1 件。假如只把本地库存的一半算成可用量，13 行也都能对上。两套规则在已有数据上给出同样答案。动一下下面的数字，找找什么时候它们会分开。</p>
+<div class="frame">
+<div class="row"><label for="amount">本地库存 <b id="units">1</b> 件</label><button data-qty="1">原样本</button><button data-qty="11">试 11 件</button><button data-qty="20">试 20 件</button></div>
+<input type="range" min="0" max="40" id="amount" value="1">
+<div class="compare" aria-live="polite"><div>按全部库存扣减<b id="full">260 件</b></div><div>只扣一半库存<b id="half">260 件</b></div></div>
+<p id="fork"></p></div>
+<p>下一张最值得找的图，是其他条件相同、本地库存足以让两个预测分开的真实案例。真实业务中要用对应的新记录核实。</p>
+</section>
+<section><span class="tag">05　做出能用的替代方案</span><h2>推出来的部分，怎么变成 Skill 和工作台？</h2>
+<p><b>把判断交给 Skill。</b> 同时看到销量增长和库存紧张，先核对到仓日期，再决定是否放量。截图没有提供的阈值列为可调假设。</p>
+<p><b>让脚本和界面共用公式。</b> 实际换一批输入，检查详情、汇总和导出能否同步变化。保留无法解释的差异。如果可售天数对不上，优先确认销量窗口和库存是否跨站共享。</p>
+<p><b>把验证分开说。</b> 同批样本吻合、新输入能运行、真实新样本预测正确，是三件不同的事。这个实验用合成数据演示前两项。</p></section>
+<footer><span>离线实验 · 可在 examples 目录用 replay.cjs 复核</span><a href="#top">返回开头 ↑</a></footer></main>
+<script>
+const data=[{"id":"1","source":"模拟表第 1 行","input":{"daily":3.3,"stock":17,"local":0},"expected":140},{"id":"2","source":"模拟表第 2 行","input":{"daily":9.7,"stock":60,"local":1},"expected":380},{"id":"3","source":"模拟表第 3 行","input":{"daily":1.3,"stock":33,"local":0},"expected":30},{"id":"4","source":"模拟表第 4 行","input":{"daily":6.7,"stock":87,"local":0},"expected":220},{"id":"5","source":"模拟表第 5 行","input":{"daily":4.6,"stock":141,"local":0},"expected":70},{"id":"6","source":"模拟表第 6 行","input":{"daily":12.1,"stock":138,"local":0},"expected":410},{"id":"7","source":"模拟表第 7 行","input":{"daily":2.3,"stock":34,"local":1},"expected":70},{"id":"8","source":"模拟表第 8 行","input":{"daily":14.7,"stock":205,"local":0},"expected":460},{"id":"9","source":"模拟表第 9 行","input":{"daily":4,"stock":42,"local":0},"expected":140},{"id":"10","source":"模拟表第 10 行","input":{"daily":7.4,"stock":74,"local":1},"expected":260},{"id":"11","source":"模拟表第 11 行","input":{"daily":2.1,"stock":35,"local":0},"expected":70},{"id":"12","source":"模拟表第 12 行","input":{"daily":10.1,"stock":258,"local":1},"expected":200},{"id":"13","source":"模拟表第 13 行","input":{"daily":3.4,"stock":76,"local":0},"expected":80}];
+function predict({daily,stock,local},{days,pack,recover,localShare}){
+  if(![daily,stock,local].every(x=>Number.isFinite(x)&&x>=0))return null;
+  // 七日件数、十分之一件的日均与一半库存统一放大到 70 倍，减少整十边界处的浮点误差。
+  const tenths=Math.round(daily*10);
+  const rate70=recover?Math.round(tenths*7/10)*10:tenths*7;
+  const shortage70=Math.max(0,rate70*days-70*(stock+localShare*local));
+  return Math.ceil(shortage70/(70*pack))*pack;
+}
+const $=id=>document.getElementById(id);
+let mode=1;
+function run(){
+ const skip=$('omit').checked, selected=data.filter(r=>!(skip&&r.id==='10')), prefix=Array(selected.length).fill(0);
+ const range=mode===0?100:90,maxPack=mode===0?10:50,minPack=mode===0?10:1,weights=mode===2?[1,.5,0]:[1,0];
+ let count=0;const survivors=[];
+ for(let days=1;days<=range;days++)for(let pack=minPack;pack<=maxPack;pack++)for(const recover of [true,false])for(const localShare of weights){
+  const params={days,pack,recover,localShare};count++;
+  let j=0;for(const row of selected){if(predict(row.input,params)!==row.expected)break;prefix[j++]++}
+  if(j===selected.length)survivors.push(params)
+ }
+ $('num').textContent=count.toLocaleString('en-US');$('matches').textContent=survivors.length;$('rows').textContent=selected.length;
+ $('domain').textContent=['100 种天数 × 固定 10 件取整 × 2 种日均 × 2 种库存处理方式','90 种天数 × 50 种取整步长 × 2 种日均 × 2 种库存处理方式','追加「只扣一半本地库存」后，库存处理方式从 2 种变成 3 种。'][mode];
+ $('note').textContent='能解释全部 '+selected.length+' 行的方案都按 45 天备货，每 10 件取整，使用还原后的周销量。本地库存可以'+survivors.map(x=>x.localShare===1?'全扣':x.localShare===0?'不扣':'扣一半').join('、')+'。';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode));
+ let i=0;$('trace').innerHTML=data.map(r=>{const off=skip&&r.id==='10';const list=[r.id,r.input.daily,r.input.stock,r.input.local,r.expected,off?'未使用':prefix[i++]];return '<tr class="'+(off?'skipped':r.id==='10'?'hot':'')+'">'+list.map(v=>'<td>'+v+'</td>').join('')+'</tr>'}).join('')
+}
+function redraw(){
+ const local=Number($('amount').value), x={...data.find(r=>r.id==='10').input,local};
+ const f=localShare=>predict(x,{days:45,pack:10,recover:true,localShare});
+ $('units').textContent=local;$('full').textContent=f(1)+' 件';$('half').textContent=f(.5)+' 件';
+ $('fork').textContent=(local===1?'示例里的建议量是 260 件。':'模拟输入。')+(f(1)===f(.5)?'两种解释仍然给出同一答案。':'预测相差 '+Math.abs(f(1)-f(.5))+' 件。找到这样的真实样本就有机会分辨。');
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=Number(b.dataset.mode);run()});
+document.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{$('amount').value=b.dataset.qty;redraw()});
+$('omit').onchange=run;$('amount').oninput=redraw;run();redraw()
+</script></body></html>
