@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v1.1.0 · 2026-12-28
+
+- Mac 上可与 VOC 工作台共用每日检查、整批确认和备份。独立使用无需安装工作台。
+- Optional shared updates with VOC on macOS. Standalone use remains available.
+
 ## v1.0.0
 
 - 从产品截图提取输入、结果和操作，生成可处理新数据的业务 Skill 与交互工作台。

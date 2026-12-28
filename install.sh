@@ -67,6 +67,9 @@ files=(
   examples/order.json examples/order.cjs examples/replay.cjs examples/为什么能复刻.html
   scripts/compare.cjs tests/check.cjs
 )
+if [ -f "$source_dir/scripts/wayto.py" ]; then
+  files+=(scripts/wayto.py)
+fi
 for file in "${files[@]}"; do
   src="$source_dir/$file"
   [ -f "$src" ] && [ ! -L "$src" ] && [ ! -L "$(dirname "$src")" ] || fail "Missing or linked file: $file"

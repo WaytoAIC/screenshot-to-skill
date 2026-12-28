@@ -137,3 +137,9 @@ node tests/check.cjs
 公开示例全部使用合成数据。请只提供有权使用的资料，分享对照页和工作包之前检查其中的原图和数据。
 
 All examples use synthetic data. Use authorized inputs and review embedded screenshots and data before sharing your outputs.
+
+## 可选的统一更新 · Optional shared updates
+
+已经安装 [VOC 工作台](https://github.com/WaytoAIC/voc-workbench) 的 Mac 用户可以按[接入指南](https://github.com/WaytoAIC/voc-workbench/blob/main/docs/云更新.md)将两个独立安装目录登记在一起。每天首次使用时统一检查。确认后备份和更新列出的程序，不上传截图、个人笔记或生成的成果。没有登记时继续按原方式独立使用。
+
+Mac users may link this installation to the VOC workbench for one daily check and one approval. Screenshots and personal files stay local. Standalone use is unchanged.
