@@ -7,8 +7,8 @@ description: 从业务软件、报表或 AI 产品截图、截图 ZIP、录屏�
 
 ## 已接入统一更新的用户
 
-若本机有 \`~/.waytoaic/updates-v1/registry.json\`，开始使用时先从本 Skill 根目录运行 \`python3 -B scripts/wayto.py check --daily\`。standalone、current 或 muted 时继续用户的原任务。未登记时无需安装其他程序。
-若返回 upgrade，列出 updates 中的全部产品、当前与目标版本、改进、删除和重启影响，询问一次是否全部升级。等用户明确同意后执行 \`python3 -B scripts/wayto.py apply --approve 本批完整摘要\`。选择稍后则用 later --approve 本批完整摘要。不得替用户确认或自行跳过校验。核对 updated、verified 和 products，再读新版说明继续原任务。无法检查时告知原因，保留原资料。
+每次开始使用此 Skill，先从本 Skill 根目录运行 `python3 -B scripts/wayto.py check --daily`。standalone、current 或 muted 时继续用户的原任务。未登记时无需安装其他程序。
+若返回 upgrade，列出 updates 中的全部产品、当前与目标版本、改进、删除和重启影响，询问一次是否全部升级。保留这次清单，确认时不要重新检查。等用户明确同意后执行 `python3 -B scripts/wayto.py apply --approve 本批完整摘要`。选择稍后则用 later --approve 本批完整摘要。不得替用户确认或自行跳过校验。核对 updated、verified 和 products，确认清单里的所有产品均已升级。通过 `python3 -B scripts/wayto.py status` 核对备份和版本，重新读取新版说明，再继续用户原任务。无需先打开工作台或浏览器。无法检查时告知原因，保留原资料。
 
 
 只有产品截图、没有额外要求且用途可辨时，直接按完整复刻推进，简短说明默认交付。用户只要评估、原理、前端或指定产物时，按所需范围做。不要让用户先写需求文档。

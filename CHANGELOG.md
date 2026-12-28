@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v1.1.2 · 2026-12-28
+
+- 先用看图复刻工具时自动检查联合更新，确认后核对整批版本和备份，再继续原来的复刻任务。转交前会核对工作台的五个更新组件。
+- Starting in the skill checks both products. The skill verifies five local updater files before forwarding the request and asks the assistant to confirm the batch receipt before resuming work.
+
 ## v1.1.1 · 2026-12-28
 
 - 规则比较结果按候选列出留出命中和未命中数，未提供留出数据时为空。排序仍只取决于拟合样本。

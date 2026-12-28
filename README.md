@@ -67,7 +67,7 @@
 
 Give an agent with vision and file access a set of product screenshots. This skill guides it to build a reusable workflow and an interactive workbench. An offline comparison page pairs each feature with its source image and explains how to test it.
 
-[下载 Skill ZIP / Download](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.1/screenshot-to-skill.zip) · [离线实验 / Interactive demo](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.1/demo.html) · [发布记录 / Release](https://github.com/WaytoAIC/screenshot-to-skill/releases/tag/v1.1.1)
+[下载 Skill ZIP / Download](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.2/screenshot-to-skill.zip) · [离线实验 / Interactive demo](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.2/demo.html) · [发布记录 / Release](https://github.com/WaytoAIC/screenshot-to-skill/releases/tag/v1.1.2)
 
 ## 安装 | Install
 
@@ -78,13 +78,13 @@ Extract the ZIP into your agent’s skills directory and start a new session. Al
 **Codex**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WaytoAIC/screenshot-to-skill/v1.1.1/install.sh | bash -s -- --target codex --ref v1.1.1
+curl -fsSL https://raw.githubusercontent.com/WaytoAIC/screenshot-to-skill/v1.1.2/install.sh | bash -s -- --target codex --ref v1.1.2
 ```
 
 **OpenClaw**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WaytoAIC/screenshot-to-skill/v1.1.1/install.sh | bash -s -- --target openclaw --ref v1.1.1
+curl -fsSL https://raw.githubusercontent.com/WaytoAIC/screenshot-to-skill/v1.1.2/install.sh | bash -s -- --target openclaw --ref v1.1.2
 ```
 
 `bash install.sh --help` 列出自定义目录、仓库和版本选项。已有同名目录时脚本会停止。在本地仓库根目录可用 `bash install.sh --local . --dest ./runs/skills` 离线试装。
@@ -112,7 +112,7 @@ Attach redacted images showing an overview, one full record and the before-and-a
 
 一张表里的每一行都可能是一组已知条件和答案。先用列名和单位提出几种解释，再用不同行的结果排除不符合的解释。截图只能支持可观察的行为，无法揭示原始源码、隐藏提示词或后台权限。只有按钮时，标明模拟操作。
 
-打开[合成数据实验](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.1/demo.html)，勾选「拿掉第 10 行」，看看 18,000 种组合里有几种仍然符合。恢复这一行，再点「加一个新假设」和「试 20 件」，看看为什么 13 行全对也无法证明找到了唯一公式。
+打开[合成数据实验](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.2/demo.html)，勾选「拿掉第 10 行」，看看 18,000 种组合里有几种仍然符合。恢复这一行，再点「加一个新假设」和「试 20 件」，看看为什么 13 行全对也无法证明找到了唯一公式。
 
 Each row can constrain a possible rule. The offline demo uses 13 synthetic purchase suggestions. Remove row 10, restore it, then allow half of local stock to count. Two rules now fit every row. Change stock to 20 units and their predictions diverge. A new observation from the original tool could distinguish them. Screenshots alone cannot reveal private code, prompts or permissions.
 
@@ -140,6 +140,6 @@ All examples use synthetic data. Use authorized inputs and review embedded scree
 
 ## 可选的统一更新 · Optional shared updates
 
-已经安装 [VOC 工作台](https://github.com/WaytoAIC/voc-workbench) 的 Mac 用户可以按[接入指南](https://github.com/WaytoAIC/voc-workbench/blob/main/docs/云更新.md)将两个独立安装目录登记在一起。每天首次使用时统一检查。确认后备份和更新列出的程序，不上传截图、个人笔记或生成的成果。没有登记时继续按原方式独立使用。
+已经安装 [VOC 工作台](https://github.com/WaytoAIC/voc-workbench) 的 Mac 用户可以按[接入指南](https://github.com/WaytoAIC/voc-workbench/blob/main/docs/云更新.md)将两个独立安装目录登记在一起。每天首次使用时统一检查。可以先使用看图复刻工具，不必先打开工作台。确认后备份和更新列出的程序，不上传截图、个人笔记或生成的成果。没有登记时继续按原方式独立使用。
 
 Mac users may link this installation to the VOC workbench for one daily check and one approval. Screenshots and personal files stay local. Standalone use is unchanged.
