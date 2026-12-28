@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v1.1.1 · 2026-12-28
+
+- 规则比较结果按候选列出留出命中和未命中数，未提供留出数据时为空。排序仍只取决于拟合样本。
+- Added holdout totals, hits and misses per candidate without changing fit-based ranking. The summary is null when no holdout records exist.
+
 ## v1.1.0 · 2026-12-28
 
 - Mac 上可与 VOC 工作台共用每日检查、整批确认和备份。独立使用无需安装工作台。

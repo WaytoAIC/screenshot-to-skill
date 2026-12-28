@@ -67,7 +67,7 @@
 
 Give an agent with vision and file access a set of product screenshots. This skill guides it to build a reusable workflow and an interactive workbench. An offline comparison page pairs each feature with its source image and explains how to test it.
 
-[下载 Skill ZIP / Download](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.0.0/screenshot-to-skill.zip) · [离线实验 / Interactive demo](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.0.0/demo.html) · [发布记录 / Release](https://github.com/WaytoAIC/screenshot-to-skill/releases/tag/v1.0.0)
+[下载 Skill ZIP / Download](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.1/screenshot-to-skill.zip) · [离线实验 / Interactive demo](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.1/demo.html) · [发布记录 / Release](https://github.com/WaytoAIC/screenshot-to-skill/releases/tag/v1.1.1)
 
 ## 安装 | Install
 
@@ -78,13 +78,13 @@ Extract the ZIP into your agent’s skills directory and start a new session. Al
 **Codex**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WaytoAIC/screenshot-to-skill/v1.0.0/install.sh | bash -s -- --target codex --ref v1.0.0
+curl -fsSL https://raw.githubusercontent.com/WaytoAIC/screenshot-to-skill/v1.1.1/install.sh | bash -s -- --target codex --ref v1.1.1
 ```
 
 **OpenClaw**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WaytoAIC/screenshot-to-skill/v1.0.0/install.sh | bash -s -- --target openclaw --ref v1.0.0
+curl -fsSL https://raw.githubusercontent.com/WaytoAIC/screenshot-to-skill/v1.1.1/install.sh | bash -s -- --target openclaw --ref v1.1.1
 ```
 
 `bash install.sh --help` 列出自定义目录、仓库和版本选项。已有同名目录时脚本会停止。在本地仓库根目录可用 `bash install.sh --local . --dest ./runs/skills` 离线试装。
@@ -112,7 +112,7 @@ Attach redacted images showing an overview, one full record and the before-and-a
 
 一张表里的每一行都可能是一组已知条件和答案。先用列名和单位提出几种解释，再用不同行的结果排除不符合的解释。截图只能支持可观察的行为，无法揭示原始源码、隐藏提示词或后台权限。只有按钮时，标明模拟操作。
 
-打开[合成数据实验](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.0.0/demo.html)，勾选「拿掉第 10 行」，看看 18,000 种组合里有几种仍然符合。恢复这一行，再点「加一个新假设」和「试 20 件」，看看为什么 13 行全对也无法证明找到了唯一公式。
+打开[合成数据实验](https://github.com/WaytoAIC/screenshot-to-skill/releases/download/v1.1.1/demo.html)，勾选「拿掉第 10 行」，看看 18,000 种组合里有几种仍然符合。恢复这一行，再点「加一个新假设」和「试 20 件」，看看为什么 13 行全对也无法证明找到了唯一公式。
 
 Each row can constrain a possible rule. The offline demo uses 13 synthetic purchase suggestions. Remove row 10, restore it, then allow half of local stock to count. Two rules now fit every row. Change stock to 20 units and their predictions diverge. A new observation from the original tool could distinguish them. Screenshots alone cannot reveal private code, prompts or permissions.
 

@@ -90,7 +90,12 @@ function compare(rows,model,limit=6){
       const value=predict(r,params);
       return {id:r.id,source:r.source,expected:r.expected,tolerance:r.tolerance??0,predicted:value,match:outcome(r,value)};
     };
-    return {params,fit:fit.map(evaluate),holdout:holdout.map(evaluate)};
+    const validation=holdout.map(evaluate);
+    const hits=validation.filter(item=>item.match===true).length;
+    const holdoutSummary=validation.length
+      ? {total:validation.length,hits,misses:validation.length-hits}
+      : null;
+    return {params,fit:fit.map(evaluate),holdout:validation,holdoutSummary};
   });
   const probes=probe.map(r=>{
     const predictions=leaders.map(p=>predict(r,p)), valid=predictions.filter(scalar);
